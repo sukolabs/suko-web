@@ -1,0 +1,28 @@
+End User License Agreement
+~Suko - operated by SUKO Labs. Last updated: 10-08-2026
+This End User License Agreement is between you and SUKO Labs for use of the Suko mobile application. By downloading, installing, or using the App, you agree to this Agreement. It is not an agreement with Apple, Google, or any app store operator.
+# 1. Licence
+We grant you a limited, non-exclusive, non-transferable, revocable licence to download and use the App on a device you own or control for personal, non-commercial use, subject to this Agreement, our Terms of Service, and Community Guidelines.
+# 2. Zero Tolerance for Objectionable Content and Abusive Users
+We have zero tolerance for unlawful, harassing, hateful, threatening, sexually explicit, defamatory, or otherwise objectionable content and abusive behaviour. Suko provides content filtering, in-app reporting, and blocking. We review reports and may remove content or suspend or terminate accounts, typically within 24 hours for serious violations.
+# 3. Restrictions
+You may not use the App unlawfully; reverse engineer it; interfere with systems; use bots; or sell, rent, sublicense, or commercially exploit the App or your account.
+# 4. Maintenance and Support
+SUKO Labs is solely responsible for maintenance and support. The App Store Provider has no obligation to provide support.
+# 5. Warranty
+The App is provided as is and as available, without warranties to the fullest extent permitted by law. SUKO Labs is responsible for claims, losses, and liabilities attributable to warranty failure.
+# 6. Product Claims
+SUKO Labs, not the App Store Provider, is responsible for product-liability, regulatory, consumer-protection, and privacy claims.
+# 7. Intellectual Property
+SUKO Labs is solely responsible for defending and resolving third-party intellectual-property claims regarding the App.
+# 8. Legal Compliance
+You represent that you are not located in an embargoed country or listed on a government list of prohibited or restricted parties.
+# 9. Developer Contact
+SUKO Labs, ajay@suko.social, Grievance Officer: ajay@suko.social, Hyderabad, India.
+# 10. Third-Party Terms
+You must comply with applicable third-party terms when using the App.
+# 11. Third-Party Beneficiary
+The App Store Provider and its subsidiaries are third-party beneficiaries and may enforce this Agreement.
+# 12. Governing Law
+This Agreement is governed by Indian law and courts in Hyderabad, India, except where the App Store Provider's terms require otherwise.
+By using Suko, you agree to this EULA, Terms of Service, Privacy Policy, and Community Guidelines.

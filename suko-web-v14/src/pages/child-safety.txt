@@ -1,0 +1,12 @@
+Child Safety Standards
+Suko ("we"), operated by SUKO Labs, is committed to keeping our community safe, and has zero tolerance for child sexual abuse and exploitation (CSAE) in any form.
+# Our Standards
+- Suko prohibits any content or behavior that sexualizes, exploits, or endangers minors. This is enforced under our Community Guidelines.
+- Suko is intended for users aged 13 and above.
+- We use a combination of automated safeguards and human review to prevent and act on CSAE content.
+# In-app Reporting
+Users can report any user or content directly in the app (Report a problem, and report/block options on profiles and content). Reports involving child safety are prioritized.
+# Enforcement
+Accounts involved in CSAE are removed. Where required, we preserve and report material to the relevant regional and national authorities, including law enforcement, in accordance with applicable law (including India's POCSO Act and IT Rules).
+# Contact
+Our designated child safety point of contact: ajay@suko.social

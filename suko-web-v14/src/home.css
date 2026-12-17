@@ -1,0 +1,165 @@
+/* One translucent surface for both halves of the line. */
+.intro .glassLine{
+ --gleam:rgba(255,255,255,.85);
+ position:relative;isolation:isolate;overflow:hidden;width:max-content;max-width:94%;
+ margin-inline:auto;padding:.4em 1.06em .46em;border-radius:100px;
+ background:
+   radial-gradient(70% 155% at 4% 117%,#c6b4df61,transparent 76%),
+   radial-gradient(54% 170% at 101% -28%,#ffddbd66,transparent 85%),
+   linear-gradient(173deg,#ffffff99,#ffffff48 50%,#fffcfa8a);
+ -webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%);
+ box-shadow:inset 0 1.35px 1px #fff,inset 1.5px 0 2px #ffffffc9,inset -1px -1px 2px #fff9,
+   inset 0 -3px 5px #63507e12,0 0 0 .7px #6a548118,0 3px 5px -2px #4a35441a,0 9px 22px -9px #4a354429;
+}
+.glassLine span{display:block;position:relative}
+.glassLine::before{content:"";position:absolute;inset:0;border-radius:inherit;
+ background:linear-gradient(113deg,transparent 28%,var(--gleam) 50%,transparent 72%);
+ transform:translateX(-100%);opacity:0}
+[data-theme=dark] .intro .glassLine{
+ --gleam:#ffffff30;
+ background:radial-gradient(68% 160% at 5% 119%,#ae83f737,transparent 78%),
+   radial-gradient(55% 185% at 103% -55%,#efa8822e,transparent 87%),
+   linear-gradient(171deg,#ffffff1f,#ffffff0a 61%,#ffffff12);
+ box-shadow:inset 0 1.25px 1px #fff5,inset 1.25px 0 2px #fff2,inset -1px -1px 2px #ffffff21,
+   inset 0 -3px 6px #bbadff0a,0 0 0 .7px #ffffff14,0 7px 16px -7px #0008;
+}
+@media(prefers-reduced-motion:no-preference){
+ .inking .glassLine::before{animation:glassCatch 1.12s .94s var(--ease) both}
+}
+@keyframes glassCatch{
+ 0%{transform:translateX(-100%);opacity:0}
+ 29%{opacity:.76}80%{opacity:.2}
+ 100%{transform:translateX(95%);opacity:0}
+}
+/* Faces share an origin just behind the last letter of the logo. */
+.bestFriends{
+ --face:clamp(42px,3.5vw,54px);--gap:clamp(12px,1.12vw,22px);
+ --width:clamp(124px,9.2vw,168px);--opened:var(--width);
+ --extra:clamp(12px,calc(var(--face) * .31),18px);
+ --spread:calc(2.6 * var(--face) + var(--extra));
+ position:relative;flex:none;isolation:isolate;
+}
+.bestFriends summary{
+ position:relative;display:flex;align-items:center;width:var(--width);height:max(46px,var(--face));
+ list-style:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;outline-offset:3px;border-radius:10px;
+}
+.bestFriends summary::-webkit-details-marker{display:none}
+.bestFriends summary:focus-visible{outline:2px solid var(--accent)}
+.bestFriends .wordmark{
+ position:relative;z-index:2;flex:none;width:var(--width);transform-origin:left center;
+ transition:transform .44s var(--ease),width .44s var(--ease);
+}
+.bestFriends summary:active .wordmark{transform:scale(.94)}
+.bestFriends[open] .wordmark{width:var(--opened)}
+.bestFriends[open] summary{width:calc(var(--opened) + var(--gap) + var(--spread))}
+.faces{
+ position:absolute;z-index:1;left:var(--opened);top:50%;width:var(--spread);height:var(--face);
+ margin-left:var(--gap);margin-top:calc(-.5 * var(--face));pointer-events:none;
+}
+.faces span{
+ --offset:0;--lag:106ms;--return:0ms;--tint:#f8ddce;
+ position:absolute;top:0;left:calc(var(--face) * var(--offset));width:var(--face);height:var(--face);
+ border-radius:50%;background:var(--tint);border:2px solid var(--surface);overflow:hidden;
+ box-shadow:0 0 0 1px #291c320e,0 4px 9px -4px #291c3240;
+ transform:translate3d(calc(-100% * var(--offset) - 92% - var(--gap)),1px,0) rotate(-16deg) scale(.44);
+ opacity:0;transition:transform .42s var(--return) cubic-bezier(.44,.03,.21,1),opacity .2s calc(.1s + var(--return));
+}
+.faces span:nth-child(2){--offset:.8;--lag:53ms;--return:35ms;--tint:white}
+.faces span:nth-child(3){--offset:1.6;--lag:0ms;--return:70ms;--tint:#d9d5ee}
+.faces img{width:100%;height:100%;object-fit:cover}
+.bestFriends[open] .faces span{
+ transform:translate3d(0,0,0) rotate(0deg) scale(1);opacity:1;
+ transition:transform .64s var(--lag) cubic-bezier(.17,.95,.24,1.12),opacity .16s var(--lag) ease-out;
+}
+/* The last avatar carries the remaining count. */
+.moreFriends{
+ position:absolute;right:0;bottom:-10%;z-index:1;
+ display:grid;place-items:center;width:clamp(23px,calc(var(--face) * .69),34px);aspect-ratio:1;
+ padding-right:.06em;border-radius:50%;border:1.65px solid var(--bg);
+ font:700 clamp(.75rem,calc(var(--face) * .314),1rem)/1 Manrope,sans-serif;
+ letter-spacing:-.055em;color:#614082;background:#ede4fc;
+ box-shadow:inset 0 1px 1px #fff9,0 2px 5px #311c441a;
+ transform:translate(-40%,-9%) scale(.45);opacity:0;
+ transition:transform .22s var(--ease),opacity .14s;
+}
+[data-theme=dark] .moreFriends{background:#46355e;color:#f3ecff;box-shadow:inset 0 1px 1px #ffffff20,0 2px 5px #0003}
+.bestFriends[open] .moreFriends{
+ opacity:1;transform:none;
+ transition:transform .47s .43s var(--bounce),opacity .16s .43s;
+}
+/* One heart skips along the three heads, then the group stays still. */
+.friendHeart{
+ --hop:min(calc(var(--face) * .36),calc((var(--header) - var(--face)) * .48));
+ position:absolute;left:calc(var(--face) * .5);top:0;opacity:0;
+ width:clamp(11px,calc(var(--face) * .34),17px);height:auto;
+ margin-left:clamp(-8.5px,calc(var(--face) * -.17),-5.5px);fill:var(--accent);stroke:none;
+}
+@media(prefers-reduced-motion:no-preference){
+ .bestFriends[open] .friendHeart{animation:passHeart 1.19s .57s both}
+ .bestFriends[open] .faces span{animation:friendWave .44s calc(.54s + var(--offset) * .45s) both}
+}
+@keyframes passHeart{
+ 0%{opacity:0;transform:translate(0,0) rotate(-15deg) scale(.4);animation-timing-function:ease-out}
+ 12%{opacity:1}
+ 17%{transform:translate(calc(.4 * var(--face)),calc(-1.17 * var(--hop))) rotate(8deg) scale(1);animation-timing-function:ease-in}
+ 32%{transform:translate(calc(.8 * var(--face)),-26%) rotate(-6deg) scale(.86);animation-timing-function:ease-out}
+ 48%{transform:translate(calc(1.2 * var(--face)),calc(-1.17 * var(--hop))) rotate(9deg) scale(1);animation-timing-function:ease-in}
+ 63%{transform:translate(calc(1.6 * var(--face)),-26%) rotate(-6deg) scale(.86);animation-timing-function:ease-out}
+ 80%{opacity:1;transform:translate(calc(1.66 * var(--face)),calc(-1 * var(--hop))) rotate(12deg) scale(1.05)}
+ 100%{opacity:0;transform:translate(calc(1.68 * var(--face)),calc(-1.26 * var(--hop))) rotate(15deg) scale(.52)}
+}
+@keyframes friendWave{
+ 0%,100%{translate:0 0}
+ 32%{translate:0 -10%}
+ 68%{translate:0 2%}
+}
+@media(min-width:701px) and (max-width:950px){
+ .bestFriends{--face:36px;--gap:9px}
+}
+@media(max-width:700px){
+ .bestFriends{--width:103px;--face:38px;--gap:8px}
+}
+@media(max-width:484px){
+ header{container-type:inline-size}
+ .bestFriends{
+  flex:1;min-width:0;pointer-events:none;--gap:6px;--extra:9px;
+  --face:clamp(23px,calc((100vw - 213px) * .175),38px);
+  --opened:min(var(--width),calc(100% - var(--spread) - var(--gap) - 7px));
+ }
+ .bestFriends summary{position:static;pointer-events:auto}
+ .bestFriends[open] summary{width:100%}
+ .bestFriends.hintFriends:not([open]) .faces{left:var(--width)}
+ .bestFriends+.actions{position:relative;flex:none}
+ .bestFriends+.actions .mode{
+  position:absolute;right:calc(100% + 5px);transition:opacity .16s,visibility 0s,transform .36s var(--ease)
+ }
+ .bestFriends[open]+.actions .mode{
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(-12px) scale(.75);transition-delay:0s,.16s,0s
+ }
+ .moreFriends{width:clamp(21px,calc(var(--face) * .74),26px);bottom:-23%;right:-1px;border-width:1.5px}
+ @supports (width:1cqw){
+  .bestFriends{--face:clamp(23px,calc((100cqw - 154px) * .175),38px)}
+ }
+}
+@media(max-width:370px){
+ .bestFriends{--width:90px;--extra:7px}
+ .moreFriends{bottom:min(-31%,-10px);right:-2px}
+}
+@media(max-width:368px){
+ .bestFriends{--width:clamp(70px,25vw,90px);--gap:4px}
+ .bestFriends+.actions .mode{right:calc(100% + 1px)}
+}
+@media(max-height:530px) and (orientation:landscape) and (max-width:700px){
+ .bestFriends{--face:30px}
+}
+/* A single quiet peek hints that the wordmark can be tapped. */
+@media(prefers-reduced-motion:no-preference){
+ .hintFriends:not([open]) .faces span:first-child{pointer-events:auto;animation:peekOnce 1.48s .14s both}
+}
+@keyframes peekOnce{
+ 0%,100%{opacity:0}
+ 26%,64%{opacity:1;transform:translate3d(calc(-1 * var(--gap) - 14%),-1px,0) rotate(10deg) scale(.76)}
+ 38%{transform:translate3d(calc(-1 * var(--gap) - 9%),-2px,0) rotate(14deg) scale(.8)}
+}

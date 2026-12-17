@@ -1,0 +1,268 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "profile_id"
+        },
+        {
+          "type": "query",
+          "key": "username"
+        }
+      ],
+      "destination": "https://www.suko.social/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/terms",
+      "permanent": true
+    },
+    {
+      "source": "/terms/eula",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/terms/eula",
+      "permanent": true
+    },
+    {
+      "source": "/delete-account",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/delete-account",
+      "permanent": true
+    },
+    {
+      "source": "/child-safety",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/child-safety",
+      "permanent": true
+    },
+    {
+      "source": "/community-guidelines",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/community-guidelines",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "suko.social"
+        }
+      ],
+      "destination": "https://www.suko.social/contact",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "profile_id"
+        }
+      ],
+      "destination": "/api/link?kind=legacy"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "username"
+        }
+      ],
+      "destination": "/api/link?kind=legacy"
+    },
+    {
+      "source": "/",
+      "destination": "/home.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/terms/eula",
+      "destination": "/terms/eula.html"
+    },
+    {
+      "source": "/delete-account",
+      "destination": "/delete-account.html"
+    },
+    {
+      "source": "/child-safety",
+      "destination": "/child-safety.html"
+    },
+    {
+      "source": "/community-guidelines",
+      "destination": "/community-guidelines.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/get",
+      "destination": "/api/go"
+    },
+    {
+      "source": "/download",
+      "destination": "/api/go"
+    },
+    {
+      "source": "/get-app",
+      "destination": "/api/go"
+    },
+    {
+      "source": "/qr-download",
+      "destination": "/api/go?qr=1"
+    },
+    {
+      "source": "/campus/p",
+      "destination": "/api/pocket"
+    },
+    {
+      "source": "/profile/:value",
+      "destination": "/api/link?kind=profile&value=:value"
+    },
+    {
+      "source": "/u/:value",
+      "destination": "/api/link?kind=u&value=:value"
+    },
+    {
+      "source": "/s/:value",
+      "destination": "/api/link?kind=s&value=:value"
+    },
+    {
+      "source": "/invite/:value",
+      "destination": "/api/link?kind=invite&value=:value"
+    },
+    {
+      "source": "/invite/:value/preview.png",
+      "destination": "/api/link?kind=invite&value=:value&image=preview"
+    },
+    {
+      "source": "/invite/:value/qr.png",
+      "destination": "/api/link?kind=invite&value=:value&image=qr"
+    },
+    {
+      "source": "/s/resolve/:value",
+      "destination": "/api/link?kind=resolve&value=:value"
+    },
+    {
+      "source": "/s/:value/resolve",
+      "destination": "/api/link?kind=resolve&value=:value"
+    }
+  ]
+}

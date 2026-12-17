@@ -1,0 +1,52 @@
+<main class="reading revisions">
+ <div class="mast">
+ <p class="draftTag">Private draft for review</p>
+ <h1>Policy <em>updates</em></h1>
+ <p class="introNote">These changes have not been published. The proposed wording below reflects the app and server code available for review. Confirm the production settings before approving it.</p>
+ <a class="reviewLink" href="https://www.suko.social/privacy/">Read the current policy</a>
+ </div>
+ <article>
+ <h2 id="contacts">Contact matching</h2>
+ <p class="source"><a href="https://www.suko.social/privacy/#information-we-collect">Privacy §2.1 and §2.3</a></p>
+ <div class="compare">
+ <div><strong>Current wording</strong><p>“Contact phone numbers are converted to a scrambled form for matching, non-users are discarded immediately, and syncing runs only when you tap it”</p><p>“We do not collect your phone contacts”</p></div>
+ <div><strong>Proposed correction</strong><p>If you allow access to your contacts, Suko can sync phone numbers automatically when the app starts or when you use Find friends. Your device sends the numbers to Suko. Our server converts them into hashes and stores those hashes to find matches, including for numbers that do not yet match an account.</p><p>When Suko receives notice that you’ve denied access, it clears the saved contact hashes for your account.</p></div>
+ </div>
+ <p class="check">Keep the existing sentence about messages and Shots. Replace the contact language in §2.1 and remove the contradictory statement in §2.3. Verify the deployed sync triggers and when revocation reaches the server.</p>
+ <h2 id="voice">Voice input and Siri</h2>
+ <p class="source"><a href="https://www.suko.social/privacy/#information-we-collect">Privacy §2.1</a> and <a href="https://www.suko.social/privacy/#sharing-your-information">§7</a></p>
+ <h3>In-app voice input</h3>
+ <p>When you choose voice input, Suko uses your microphone and streams audio through our server to ElevenLabs for transcription. Text appears as you speak. You can edit the text before you use it in a Shot, message or reply.</p>
+ <h3>Siri on iPhone</h3>
+ <p>When you use Siri to make a Shot, the shortcut sends the text of your moment and a request identifier to Suko. We use them to prepare your draft. You choose whether to send it and who receives it.</p>
+ <p class="check">Check the provider enabled in production, Apple’s role, raw audio and transcript retention, logs, cancellation and training settings. The shortcut code passes text to Suko. It does not establish how Apple handles the spoken request.</p>
+ <h2 id="moments">Profile Moments and sharing</h2>
+ <p class="source"><a href="https://www.suko.social/privacy/#information-we-collect">Privacy §2.1</a> and <a href="https://www.suko.social/privacy/#how-we-use-your-information">§3</a></p>
+ <p>Suko uses your description and avatar details to make a Profile Moment. We keep your description and past Moments so you can revisit them. People who can view your profile can see the Moment you set. Your Moment history is available to you.</p>
+ <p>When you share a profile link or QR code, recipients can use it to find your profile. Suko uses connections between accounts to show mutual friends. People in a chat or Club can see what you share with that audience. If you share outside Suko, the destination app handles the content under its own policy.</p>
+ <p class="check">Confirm audience rules for public and private Clubs, blocked users, profile links and history after deletion.</p>
+ <h2 id="widgets">Widgets, notifications and recap</h2>
+ <p class="source"><a href="https://www.suko.social/privacy/#how-we-use-your-information">Privacy §3</a> and <a href="https://www.suko.social/privacy/#data-retention">§8</a></p>
+ <p>We use Shot status to update your widget and notify you when a draft is ready. If you enable widget artwork, your device can save a preview for display. Anyone who can see your Home Screen may see it.</p>
+ <p>If a recap is available, Suko uses your Shot, reaction and friendship activity to create it. You decide whether to share the result.</p>
+ <p class="check">Confirm widget cache expiry, sign-out cleanup, notification previews and the storage period for recap images, videos and share links.</p>
+ <h2 id="support">Support and website preferences</h2>
+ <p class="source"><a href="https://www.suko.social/contact/">Contact Support</a> and <a href="https://www.suko.social/privacy/#information-we-collect">Privacy §2.1</a></p>
+ <p>If you contact us, we use your name, email address, subject and message to respond to your request. The website saves your light or dark theme choice in your browser.</p>
+ <p class="check">Confirm the production form processor, delivery mailbox, logs and retention. With the new ticket option, the website stores the form fields and timestamps in PostgreSQL. Optional Resend alerts include a reference number. Without a database the form opens an email draft. Confirm which mode will be used, data location, access, deletion schedule, and any required processor disclosures.</p>
+ <h2 id="controls">Controls and account deletion</h2>
+ <p class="source"><a href="https://www.suko.social/privacy/#your-rights">Privacy §9</a> and <a href="https://www.suko.social/delete-account/">Delete Account</a></p>
+ <p>You can turn off microphone and contact access in your device settings. You can change your active Profile Moment or switch back to your avatar.</p>
+ <p>If you can’t access the app, email <a href="mailto:ajay@suko.social">ajay@suko.social</a> with the subject “Delete My Account.” We’ll ask you to verify account ownership. Never send your password or a one-time login code.</p>
+ <p class="check">Replace the instruction to email from a phone number after confirming the verification process. Reconcile the in-app path and confirm removal of related media, backups and provider copies.</p>
+ <h2 id="terms">Other documents</h2>
+ <h3><a href="https://www.suko.social/terms/">Terms §2</a></h3>
+ <p>You can type or speak a moment to create a Shot, use a Siri shortcut to prepare a draft, share with friends or Clubs, and turn your avatar into a Profile Moment.</p>
+ <h3><a href="https://www.suko.social/community-guidelines/">Community Guidelines</a> and <a href="https://www.suko.social/child-safety/">Child Safety</a></h3>
+ <p>These rules apply to Shots, Profile Moments, chats, Club posts and replies, including content created with voice input.</p>
+ <p class="check">Verify that the reporting and moderation controls cover these features. Confirm the two grievance addresses, current selfie processor, beta versus current deletion periods, and age requirements before changing existing commitments. No change is proposed to the <a href="https://www.suko.social/terms/eula/">EULA</a>.</p>
+ <h2 id="retention">Still needed for approval</h2>
+ <p>For each new data type in §8, confirm who receives it, what is stored, how long each copy remains and what triggers deletion. Check the App Store and Google Play disclosures against those findings. Keep the existing effective dates until the revisions are approved.</p>
+ </article>
+ <div class="tail"><a href="#home">Back to top</a><a href="https://www.suko.social/privacy/">Current policy</a></div>
+</main>

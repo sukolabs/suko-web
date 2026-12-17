@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EF">
+<meta name="robots" content="noindex,nofollow">
+<title>SUKO — Every moment deserves a shot.</title>
+<meta name="description" content="Tell SUKO what happened and get an illustrated Shot starring you. Share it with the friend who gets it. Available on iPhone and Android.">
+<link rel="icon" href="@@key.svg@@">
+<link rel="preload" href="@@fries.webp@@" as="image">
+<link rel="preload" href="@@objects.webp@@" as="image">
+<link rel="preload" href="@@Display.woff2@@" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="@@Headline.woff@@" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="@@Bold.woff2@@" as="font" type="font/woff2" crossorigin>
+<script>try{let mode=localStorage.getItem('sukoSky')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=mode;if(mode==='dark')document.querySelector('meta[name="theme-color"]').content='#18191C'}catch{}</script>
+<style>%%CSS%%</style>
+
+</head>
+<body id="home">
+<header>
+<details class="bestFriends">
+  <summary aria-label="SUKO Best Friends">
+    <span class="wordmark">%%LOGO%%</span>
+    <span class="faces" aria-hidden="true">
+      <span><img src="@@riya.webp@@" alt="" width="48" height="48"></span>
+      <span><img src="@@ajay.webp@@" alt="" width="48" height="48"></span>
+      <span><img src="@@jaya.webp@@" alt="" width="48" height="48"></span>
+      <b class="moreFriends">+2</b>
+      <svg class="friendHeart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C9 18 1 13 1 7A5.95 5.95 0 0 1 12 4 5.95 5.95 0 0 1 23 7c0 6-8 11-11 14Z"/></svg>
+    </span>
+  </summary>
+  <span class="sr">Three example avatars and two more. In the app, the SUKO logo opens your five best friends.</span>
+</details>
+<div class="actions">
+<button class="mode" aria-label="Switch to dark mode">
+<svg class="day" viewBox="0 0 24 24"><path d="M21 12.6A9.1 9.1 0 0 1 11.4 3a9.1 9.1 0 1 0 9.6 9.6Z"/></svg>
+<svg class="dark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+</button>
+<a class="install" href="/get" data-play="%%PLAY%%" data-apple="%%APPLE%%" rel="noreferrer" aria-label="Get SUKO">
+ <span class="market" aria-hidden="true">
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="applex">
+   <path d="M9.9 3.55l2.16 3.79m2.16-3.79L6.9 16.22M3 16.22h10.48M5.31 19.05l-.83 1.43M14.12 10.87l5.52 9.63m-2.39-4.28H21" />
+  </svg>
+ </span>
+ <span class="get">Get SUKO</span>
+ <span class="market" aria-hidden="true">
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="playx">
+   <path d="M3.2 2.35Q3 2.7 3 3.4v17.2q0 .7.2 1.05L13.05 12ZM4.26 1.55l9.71 9.55 2.71-2.68L5.73 1.93Q4.8 1.37 4.26 1.55ZM4.26 22.45l9.71-9.55 2.71 2.68-10.95 6.49q-.93.56-1.47.38ZM14.9 12l2.9 2.89 3.15-1.79q1.74-1.1 0-2.2L17.8 9.11Z"/>
+  </svg>
+ </span>
+</a>
+<script>%%ROUTE%%
+(function(){
+ var link=document.currentScript.previousElementSibling;
+ link.href=link.getAttribute(appleDevice(navigator)?'data-apple':'data-play');
+})();</script>
+</div>
+</header>
+<main>
+<section id="how-it-works" class="opening" aria-labelledby="promise">
+  <div class="intro">
+    <h1 id="promise"><span>Every moment</span> <span>deserves a <em>shot.</em></span></h1>
+    <p class="glassLine"><span>You tell it. <i>SUKO draws it.</i></span></p>
+  </div>
+  <fieldset class="gallery" aria-roledescription="carousel">
+    <legend class="sr">Shots from everyday moments</legend>
+    <input class="sr select" type="radio" name="shot" id="shot-0" aria-label="The nap">
+    <input class="sr select" type="radio" name="shot" id="shot-1" aria-label="The fries" checked>
+    <input class="sr select" type="radio" name="shot" id="shot-2" aria-label="The drive">
+    <input class="sr select" type="radio" name="shot" id="shot-3" aria-label="The film">
+    <input class="sr select" type="radio" name="shot" id="shot-4" aria-label="The lecture">
+    <div class="details" aria-hidden="true"></div>
+    <div class="strip">
+      <span class="voice" aria-hidden="true"><i style="--h:6px;--delay:-0ms"></i><i style="--h:13px;--delay:-71ms"></i><i style="--h:20px;--delay:-142ms"></i><i style="--h:15px;--delay:-213ms"></i><i style="--h:25px;--delay:-284ms"></i><i style="--h:16px;--delay:-25ms"></i><i style="--h:8px;--delay:-96ms"></i><i style="--h:12px;--delay:-167ms"></i><i style="--h:20px;--delay:-238ms"></i><i style="--h:26px;--delay:-309ms"></i><i style="--h:13px;--delay:-50ms"></i><i style="--h:7px;--delay:-121ms"></i><i style="--h:15px;--delay:-192ms"></i><i style="--h:20px;--delay:-263ms"></i><i style="--h:9px;--delay:-4ms"></i><i style="--h:6px;--delay:-75ms"></i></span>
+      <label class="frame" for="shot-0" style="--paper:#e9e5f5;--shadow:#28263a" data-pos="-1">
+        <span class="print">
+          <span class="picture"><img draggable="false" width="840" height="840" class="art" src="@@late.webp@@" alt="Ajay checks the clock from bed."></span>
+          <span class="message">Took a five-minute nap. Woke up tomorrow.</span>
+          <span class="reaction"><img class="friend" src="@@riya.webp@@" alt="Riya reacted with Wait what"><img src="@@WaitWhat.svg@@" alt=""></span>
+        </span>
+      </label>
+      <label class="frame" for="shot-1" style="--paper:#f9e5cb;--shadow:#3a2920" data-pos="0">
+        <span class="print">
+          <span class="picture"><img draggable="false" width="840" height="840" class="art" src="@@fries.webp@@" fetchpriority="high" alt="Riya has a mouthful of fries and a fistful of mine."></span>
+          <span class="message">She wasn’t hungry. These were my fries.</span>
+          <span class="reaction"><img class="friend" src="@@ajay.webp@@" alt="Ajay laughed"><img src="@@Lol.svg@@" alt=""></span>
+        </span>
+      </label>
+      <label class="frame" for="shot-2" style="--paper:#e1eff8;--shadow:#222f3b" data-pos="1">
+        <span class="print">
+          <span class="picture"><img draggable="false" width="840" height="840" class="art" src="@@goa.webp@@" alt="Riya and Ajay laughing on the coast road in Goa."></span>
+          <span class="message">Went out for chai. Ended up in Goa.</span>
+          <span class="reaction"><img class="friend" src="@@riya.webp@@" alt="Riya loved this"><img src="@@Love.svg@@" alt=""></span>
+        </span>
+      </label>
+      <label class="frame" for="shot-3" style="--paper:#efe4f0;--shadow:#312336" data-pos="2">
+        <span class="print">
+          <span class="picture"><img draggable="false" width="840" height="840" class="art" src="@@theatre.webp@@" alt="A friend clutches the popcorn while Ajay watches him in the cinema."></span>
+          <span class="message">He picked the horror movie. This is the trailer.</span>
+          <span class="reaction"><img class="friend" src="@@riya.webp@@" alt="Riya laughed"><img src="@@Lol.svg@@" alt=""></span>
+        </span>
+      </label>
+      <label class="frame" for="shot-4" style="--paper:#f9e6db;--shadow:#392928" data-pos="-2">
+        <span class="print">
+          <span class="picture"><img draggable="false" width="840" height="840" class="art" src="@@campus.webp@@" alt="Riya is the only student with her hand up in an empty lecture hall."></span>
+          <span class="message">The one day I show up, even the professor bunks.</span>
+          <span class="reaction"><img class="friend" src="@@ajay.webp@@" alt="Ajay reacted with Wait what"><img src="@@WaitWhat.svg@@" alt=""></span>
+        </span>
+      </label>
+    </div>
+    <div class="browse">
+      <div class="positions" aria-hidden="true">
+        <label for="shot-0" title="The nap"><span class="toy"><i></i></span></label>
+        <label for="shot-1" title="The fries"><span class="toy"><i></i></span></label>
+        <label for="shot-2" title="The drive"><span class="toy"><i></i></span></label>
+        <label for="shot-3" title="The film"><span class="toy"><i></i></span></label>
+        <label for="shot-4" title="The lecture"><span class="toy"><i></i></span></label>
+      </div>
+      <button type="button" class="playback" aria-label="Pause slideshow" title="Pause slideshow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauseIcon" d="M6 5h4v14H6zm8 0h4v14h-4z"/><path class="playIcon" d="M7 4.4v15.2L20 12z"/></svg>
+      </button>
+    </div>
+    <a class="visit" id="visit" href="#profile">See the Profile Moment</a>
+    <span class="sr" role="status" id="announcement"></span>
+  </fieldset>
+</section>
+<section class="profile" id="profile" tabindex="-1" aria-labelledby="profileTitle">
+  <div class="profileCopy">
+    <h2 id="profileTitle"><span>From avatar to</span> <span><em>Profile Moment.</em></span></h2>
+    <div class="storyInput">
+      <img class="storyFace" src="@@ajay.webp@@" width="52" height="52" alt="" draggable="false">
+      <div><span class="told">Ajay typed</span><q class="words">Saving you a seat for chai.</q></div>
+    </div>
+  </div>
+  <fieldset class="profileArt">
+    <legend class="sr">Ajay’s profile</legend>
+    <input class="sr" type="radio" name="portrait" id="avatar" aria-label="Avatar" checked>
+    <input class="sr" type="radio" name="portrait" id="moment" aria-label="Profile Moment">
+    <div class="portrait">
+      <div class="disc"></div>
+      <label for="moment" class="plain" aria-label="See the Profile Moment"><img src="@@ajay.webp@@" alt="Ajay’s usual avatar" draggable="false"></label>
+      <label for="avatar" class="scene" aria-label="See the original avatar"><span class="reveal"><img src="@@chai.webp@@" alt="Ajay at a chai stall with a second glass of tea and an empty stool for a friend." draggable="false"></span></label>
+    </div>
+    <div class="identity"><b>Ajay</b><span>@ajaysuko</span></div>
+    <div class="switcher">
+      <label for="avatar">Avatar</label><label for="moment">Profile Moment</label>
+    </div>
+  </fieldset>
+</section>
+</main>
+<footer id="download">
+<div class="bottom"><a href="#home" aria-label="Back to top" class="wordmark">%%LOGO%%</a>%%STORES%%</div>
+%%LEGAL%%
+<div class="signature"><span>© 2026 Suko. All rights reserved.</span><a href="mailto:ajay@suko.social">ajay@suko.social</a></div>
+</footer>
+<script>%%JS%%</script>
+<!-- %%LICENSE%% -->
+</body></html>

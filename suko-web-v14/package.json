@@ -1,0 +1,26 @@
+{
+  "name": "suko-social-web",
+  "private": true,
+  "type": "module",
+  "version": "14.0.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local scripts/dev.js",
+    "start": "npm run dev",
+    "build": "node --env-file-if-exists=.env.local scripts/build.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "db:setup": "node --env-file-if-exists=.env.local scripts/db.js setup",
+    "inbox": "node --env-file-if-exists=.env.local scripts/db.js inbox",
+    "check:env": "node --env-file-if-exists=.env.local scripts/check-env.js",
+    "smoke": "node --env-file-if-exists=.env.local scripts/smoke.js",
+    "audit:old": "node scripts/audit-old.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}

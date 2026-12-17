@@ -1,0 +1,33 @@
+<main class="support">
+ <div class="supportIntro">
+   <div class="plane" aria-hidden="true"></div>
+   <h1>Contact <em>Support</em></h1>
+   <p>Have a question or need help? We'd love to hear from you.</p>
+   <p class="address">You can also reach us directly at <a href="mailto:ajay@suko.social">ajay@suko.social</a></p>
+ </div>
+ <div class="station">
+  <form id="letter" data-delivery="%%MODE%%" data-local="%%LOCAL%%" method="post" hidden>
+   <div class="row">
+    <label>Name<input name="name" maxlength="100" autocomplete="name" placeholder="Your name" required></label>
+    <label>Email<input name="email" maxlength="254" autocomplete="email" type="email" placeholder="you@example.com" required></label>
+   </div>
+   <label>Subject<input name="subject" maxlength="180" placeholder="How can we help?" required></label>
+   <label>Message<textarea name="message" maxlength="5000" rows="5" required placeholder="Tell us more about your inquiry..."></textarea></label>
+   <button class="cta" type="submit">Review message</button>
+   <p class="hint">You’ll send it from your email app.</p>
+  </form>
+  <section id="review" hidden aria-labelledby="reviewTitle">
+    <h2 id="reviewTitle" tabindex="-1">Your message</h2>
+    <p class="hint">To <a href="mailto:ajay@suko.social">ajay@suko.social</a></p>
+    <h3 id="line"></h3>
+    <p id="draft"></p>
+    <div class="row editRow"><button type="button" id="edit">Edit message</button><button type="button" id="copy">Copy message</button></div>
+    <p role="status" id="feedback"></p>
+    <button type="button" class="cta" id="deliver" hidden>Submit request</button>
+   <a class="cta" id="compose" href="mailto:ajay@suko.social">Open email app</a>
+    <p class="hint" id="sendNote">Send the draft in your email app to reach SUKO.</p>
+  </section>
+  <section id="received" hidden><h2 tabindex="-1">Request received</h2><p role="status"></p></section>
+  <noscript><p>Please email <a href="mailto:ajay@suko.social">ajay@suko.social</a> with your name, subject and message.</p></noscript>
+ </div>
+</main>
